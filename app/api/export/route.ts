@@ -7,6 +7,7 @@ export async function GET() {
   const rows = bets.map((bet) => ({
     Name: bet.name,
     Pick: bet.pick,
+    Score: bet.score || "",
     Stake: bet.stake,
     "Logged At": new Date(bet.createdAt).toLocaleString(),
   }));

@@ -9,6 +9,7 @@ export async function createBet(input: {
   name: string;
   pick: Pick;
   stake: string;
+  score?: string;
 }): Promise<Bet> {
   const bets = await readBets();
   const bet: Bet = {
@@ -18,6 +19,10 @@ export async function createBet(input: {
     stake: input.stake.trim(),
     createdAt: new Date().toISOString(),
   };
+
+  if (input.score?.trim()) {
+    bet.score = input.score.trim();
+  }
 
   bets.push(bet);
   await saveBets(bets);

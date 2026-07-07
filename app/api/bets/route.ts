@@ -18,11 +18,13 @@ export async function POST(request: Request) {
       name?: string;
       pick?: string;
       stake?: string;
+      score?: string;
     };
 
     const name = body.name?.trim();
     const stake = body.stake?.trim();
     const pick = body.pick as Pick | undefined;
+    const score = body.score?.trim();
 
     if (!name || !stake || (pick !== "Egypt" && pick !== "Argentina")) {
       return NextResponse.json(
@@ -31,7 +33,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const bet = await createBet({ name, pick, stake });
+    const bet = await createBet({ name, pick, stake, score });
     return NextResponse.json({ bet }, { status: 201 });
   } catch (error) {
     console.error("POST /api/bets failed:", error);

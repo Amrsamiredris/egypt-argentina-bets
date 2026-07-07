@@ -5,5 +5,6 @@ export interface Bet {
   name: string;
   pick: Pick;
   stake: string;
+  score?: string;
   createdAt: string;
 }
